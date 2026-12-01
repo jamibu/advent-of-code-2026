@@ -39,10 +39,6 @@ update :: proc(
 	selected_three[0] = counter
 }
 
-highest_count :: proc(a, b: Counter) -> bool {
-	return a.count > b.count
-}
-
 lowest_count :: proc(a, b: Counter) -> bool {
 	return a.count < b.count
 }

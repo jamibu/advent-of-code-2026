@@ -50,6 +50,12 @@ solve :: proc(data: []byte) -> (part1, part2: int) {
 	return
 }
 
+// Making it so you can pass the comparator in is definitely unneccessary in this case
+// In prod I would just have two functions update_top_three, update_bottom_three since
+// those are the only cases we care about. This approach is more fun though.
+//
+// Doing this optimisation instead of sorting also doesn't matter at this N, but again,
+// it's more fun.
 update_selected :: proc(
 	selected_three: ^[3]Counter,
 	counter: Counter,

@@ -28,7 +28,14 @@ solve :: proc(data: []byte) -> (part1, part2: int) {
 	data_string := string(data)
 	counts := count_numbers(&data_string)
 
-	top_three, bottom_three := find_top_and_bottom_three(counts[:])
+	top_three := [3]Counter{}
+	bottom_three := [3]Counter{{0, max(u16)}, {0, max(u16)}, {0, max(u16)}}
+	for counter in counts {
+		if counter.count == 0 do continue
+
+		update_top_three(&top_three, counter)
+		update_bottom_three(&bottom_three, counter)
+	}
 
 	part1 = top_three[0].number * top_three[1].number * top_three[2].number
 	part2 = bottom_three[0].number * bottom_three[1].number * bottom_three[2].number
@@ -46,21 +53,6 @@ count_numbers :: proc(data: ^string) -> [MAX]Counter {
 	}
 
 	return counts
-}
-
-// Micro-optimisation that does not matter at this N but is fun
-// O(n) instead of an O(nlogn) sort to find top 3
-// Keep track of top/bottom 3, compare the last one, then swap in place to keep ordered
-find_top_and_bottom_three :: proc(counts: []Counter) -> (top_three, bottom_three: [3]Counter) {
-	top_three = [3]Counter{}
-	bottom_three = [3]Counter{{0, max(u16)}, {0, max(u16)}, {0, max(u16)}}
-	for counter in counts {
-		if counter.count == 0 do continue
-
-		update_top_three(&top_three, counter)
-		update_bottom_three(&bottom_three, counter)
-	}
-	return
 }
 
 update_top_three :: proc(top_three: ^[3]Counter, counter: Counter) {

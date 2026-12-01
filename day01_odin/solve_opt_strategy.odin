@@ -46,7 +46,6 @@ update_selected :: proc(
 	selected_three[0] = counter
 }
 
-
 @(test)
 test_solve_opt_strategy_example :: proc(t: ^testing.T) {
 	// Arrange

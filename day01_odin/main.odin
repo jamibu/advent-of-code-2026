@@ -2,7 +2,6 @@ package main
 
 import "core:fmt"
 import "core:os"
-import "core:slice"
 import "core:strconv"
 import "core:strings"
 import "core:testing"
@@ -61,9 +60,11 @@ update_selected :: proc(
 	counter: Counter,
 	comparator: proc(a, b: Counter) -> bool,
 ) {
+	// E.g. replacing the smallest in an array of top three if the counter is higher
 	if comparator(selected_three[2], counter) do return
 	selected_three[2] = counter
 
+	// Swapping to retain order
 	if comparator(selected_three[1], counter) do return
 	selected_three[2] = selected_three[1]
 	selected_three[1] = counter

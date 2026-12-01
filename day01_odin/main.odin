@@ -2,7 +2,6 @@ package main
 
 import "core:fmt"
 import "core:os"
-import "core:sort"
 import "core:strconv"
 import "core:strings"
 import "core:testing"
@@ -29,7 +28,7 @@ solve :: proc(data: []byte) -> (part1, part2: int) {
 	data_string := string(data)
 	counts := count_numbers(&data_string)
 
-	top_three, bottom_three := find_top_bottom_three(counts[:])
+	top_three, bottom_three := find_top_and_bottom_three(counts[:])
 
 	part1 = top_three[0].number * top_three[1].number * top_three[2].number
 	part2 = bottom_three[0].number * bottom_three[1].number * bottom_three[2].number
@@ -52,7 +51,7 @@ count_numbers :: proc(data: ^string) -> [MAX]Counter {
 // Micro-optimisation that does not matter at this N but is fun
 // O(n) instead of an O(nlogn) sort to find top 3
 // Keep track of top/bottom 3, compare the last one, then swap in place to keep ordered
-find_top_bottom_three :: proc(counts: []Counter) -> (top_three, bottom_three: [3]Counter) {
+find_top_and_bottom_three :: proc(counts: []Counter) -> (top_three, bottom_three: [3]Counter) {
 	top_three = [3]Counter{}
 	bottom_three = [3]Counter{{0, max(u16)}, {0, max(u16)}, {0, max(u16)}}
 	for counter in counts {

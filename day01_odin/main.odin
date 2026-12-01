@@ -29,22 +29,42 @@ solve :: proc(data: []byte) -> (part1, part2: int) {
 	data_string := string(data)
 	counts := count_numbers(&data_string)
 
-	dense_counts := [dynamic]Counter{}
-	defer delete(dense_counts)
+	top_three := [3]Counter{}
+	bottom_three := [3]Counter{{0, max(u16)}, {0, max(u16)}, {0, max(u16)}}
 	for counter in counts {
 		if counter.count == 0 do continue
-		append(&dense_counts, counter)
+
+		highest_count :: proc(a, b: Counter) -> bool {
+			return a.count > b.count
+		}
+		update_selected(&top_three, counter, highest_count)
+
+		lowest_count :: proc(a, b: Counter) -> bool {
+			return a.count < b.count
+		}
+		update_selected(&bottom_three, counter, lowest_count)
 	}
 
-	highest_count :: proc(a, b: Counter) -> bool {
-		return a.count > b.count
-	}
-	slice.sort_by(dense_counts[:], highest_count)
-
-	part1 = dense_counts[0].number * dense_counts[1].number * dense_counts[2].number
-	end := len(dense_counts) - 1
-	part2 = dense_counts[end].number * dense_counts[end - 1].number * dense_counts[end - 2].number
+	part1 = top_three[0].number * top_three[1].number * top_three[2].number
+	part2 = bottom_three[0].number * bottom_three[1].number * bottom_three[2].number
 	return
+}
+
+update_selected :: proc(
+	selected_three: ^[3]Counter,
+	counter: Counter,
+	comparator: proc(a, b: Counter) -> bool,
+) {
+	if comparator(selected_three[2], counter) do return
+	selected_three[2] = counter
+
+	if comparator(selected_three[1], counter) do return
+	selected_three[2] = selected_three[1]
+	selected_three[1] = counter
+
+	if comparator(selected_three[0], counter) do return
+	selected_three[1] = selected_three[0]
+	selected_three[0] = counter
 }
 
 count_numbers :: proc(data: ^string) -> [MAX]Counter {

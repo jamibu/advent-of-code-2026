@@ -36,16 +36,15 @@ solve :: proc(data: []byte) -> (part1, part2: int) {
 		append(&dense_counts, counter)
 	}
 
+	highest_count :: proc(a, b: Counter) -> bool {
+		return a.count > b.count
+	}
 	slice.sort_by(dense_counts[:], highest_count)
 
 	part1 = dense_counts[0].number * dense_counts[1].number * dense_counts[2].number
 	end := len(dense_counts) - 1
 	part2 = dense_counts[end].number * dense_counts[end - 1].number * dense_counts[end - 2].number
 	return
-}
-
-highest_count :: proc(a, b: Counter) -> bool {
-	return a.count > b.count
 }
 
 count_numbers :: proc(data: ^string) -> [MAX]Counter {

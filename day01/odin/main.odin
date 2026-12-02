@@ -14,7 +14,7 @@ Counter :: struct {
 }
 
 main :: proc() {
-	filepath := "input.txt"
+	filepath := "../input.txt"
 	data, err := os.read_entire_file(filepath, context.allocator)
 	if err != nil do fmt.panicf("Failed to read file: %s", filepath)
 	defer delete(data, context.allocator)
@@ -90,7 +90,7 @@ count_numbers :: proc(data: ^string) -> [MAX]Counter {
 @(test)
 test_solve_example :: proc(t: ^testing.T) {
 	// Arrange
-	filepath := "example.txt"
+	filepath := "../example.txt"
 	part1_expected := 186276
 	part2_expected := 193050
 

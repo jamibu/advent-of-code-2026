@@ -19,7 +19,7 @@ function solve(array $lines): array
 }
 
 if (PHP_SAPI === 'cli' && realpath($argv[0] ?? '') === __FILE__) {
-    $path = $argv[1] ?? 'input.txt';
+    $path = $argv[1] ?? '../input.txt';
     $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 
     [$part1, $part2] = solve($lines);

@@ -16,7 +16,7 @@ final class SolveTest extends TestCase
         $part2Expected = 193050;
 
         // Act
-        $lines = file(__DIR__ . '/../example.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        $lines = file(__DIR__ . '/../../example.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         $this->assertNotFalse($data);
 
         [$part1, $part2] = solve($lines);
